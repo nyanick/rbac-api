@@ -539,12 +539,10 @@ CREATE INDEX idx_resources_owner_id ON resources(owner_id);
 
 ## 📝 Additional Notes
 
-- Tokens expire after 3600 seconds (1 hour)
+- Tokens expire after 900 seconds (15 minutes)
 - Refresh tokens can be used to obtain new access tokens
 - All timestamps are in UTC
 - UUIDs are used for all entity IDs
 - Soft delete is not implemented (hard delete)
 - Audit logging can be added via JPA auditing
 
-
-**Built By Yanick Nde**
