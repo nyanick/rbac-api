@@ -79,7 +79,7 @@
                 },
                 {
                   "key": "username",
-                  "value": "admin@viasay.com"
+                  "value": "admin@viasay.io"
                 },
                 {
                   "key": "password",
@@ -127,7 +127,7 @@
                 },
                 {
                   "key": "username",
-                  "value": "editor@viasay.com"
+                  "value": "editor@viasay.io"
                 },
                 {
                   "key": "password",
@@ -175,7 +175,7 @@
                 },
                 {
                   "key": "username",
-                  "value": "viewer@viasay.com"
+                  "value": "viewer@viasay.io"
                 },
                 {
                   "key": "password",

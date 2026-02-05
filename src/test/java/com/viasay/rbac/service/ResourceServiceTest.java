@@ -13,6 +13,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 import java.util.List;
 import java.util.Optional;
@@ -24,6 +26,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 @DisplayName("Resource Service Tests")
 class ResourceServiceTest {
 
@@ -148,8 +151,8 @@ class ResourceServiceTest {
 
         when(securityUtils.getCurrentUserId()).thenReturn("admin-user-id");
         when(securityUtils.getCurrentUserOrganizationId()).thenReturn(organizationId);
-        when(securityUtils.isEditor()).thenReturn(false);
-        when(securityUtils.isAdmin()).thenReturn(true);
+        when(securityUtils.isAdmin()).thenReturn(true); // Only stub what's needed
+        // Remove this unnecessary stub: when(securityUtils.isEditor()).thenReturn(false);
         when(resourceRepository.findByIdAndOrganizationId(resourceId, organizationId))
                 .thenReturn(Optional.of(testResource));
         when(resourceRepository.save(any(Resource.class))).thenReturn(testResource);

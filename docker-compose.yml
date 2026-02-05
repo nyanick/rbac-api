@@ -52,6 +52,9 @@ services:
       KEYCLOAK_ADMIN_PASSWORD: admin
       KC_HEALTH_ENABLED: true
       KC_METRICS_ENABLED: true
+      KC_HOSTNAME_URL: http://localhost:8080
+      KC_HOSTNAME_STRICT: false
+      KC_HOSTNAME_STRICT_HTTPS: false
     ports:
       - "8080:8080"
     volumes:
@@ -77,8 +80,9 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/rbac_db
       SPRING_DATASOURCE_USERNAME: rbac_user
       SPRING_DATASOURCE_PASSWORD: rbac_password
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://keycloak:8080/realms/rbac-realm
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/rbac-realm/protocol/openid-connect/certs
+      # ⭐ Use host.docker.internal to reach Keycloak from container
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8080/realms/rbac-realm
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://host.docker.internal:8080/realms/rbac-realm/protocol/openid-connect/certs
     ports:
       - "8081:8081"
     depends_on:
@@ -88,6 +92,10 @@ services:
         condition: service_healthy
     networks:
       - rbac-network
+    # ⭐ Map localhost and host.docker.internal to host machine
+    extra_hosts:
+      - "localhost:host-gateway"
+      - "host.docker.internal:host-gateway"
 
 networks:
   rbac-network:

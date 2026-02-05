@@ -53,7 +53,11 @@
       "authorizationServicesEnabled": false,
       "fullScopeAllowed": true,
       "attributes": {
-        "access.token.lifespan": "3600",
+        "access.token.lifespan": "900",
+        "client.offline.session.idle.timeout": "2592000",
+        "client.offline.session.max.lifespan": "5184000",
+        "client.session.idle.timeout": "1800",
+        "client.session.max.lifespan": "36000",
         "client.secret.creation.time": "1234567890"
       },
       "protocolMappers": [
@@ -90,17 +94,19 @@
   ],
   "users": [
     {
-      "username": "admin@viasay.com",
-      "email": "admin@viasay.com",
+      "username": "admin@viasay.io",
+      "email": "admin@viasay.io",
       "firstName": "Admin",
       "lastName": "User",
       "enabled": true,
       "emailVerified": true,
+      "createdTimestamp": 1738771200000,
       "credentials": [
         {
           "type": "password",
           "value": "admin123",
-          "temporary": false
+          "temporary": false,
+          "createdDate": 1738771200000
         }
       ],
       "realmRoles": ["ROLE_ADMIN"],
@@ -109,17 +115,19 @@
       }
     },
     {
-      "username": "editor@viasay.com",
-      "email": "editor@viasay.com",
+      "username": "editor@viasay.io",
+      "email": "editor@viasay.io",
       "firstName": "Editor",
       "lastName": "User",
       "enabled": true,
       "emailVerified": true,
+      "createdTimestamp": 1738771200000,
       "credentials": [
         {
           "type": "password",
           "value": "editor123",
-          "temporary": false
+          "temporary": false,
+          "createdDate": 1738771200000
         }
       ],
       "realmRoles": ["ROLE_EDITOR"],
@@ -128,17 +136,19 @@
       }
     },
     {
-      "username": "viewer@viasay.com",
-      "email": "viewer@viasay.com",
+      "username": "viewer@viasay.io",
+      "email": "viewer@viasay.io",
       "firstName": "Viewer",
       "lastName": "User",
       "enabled": true,
       "emailVerified": true,
+      "createdTimestamp": 1738771200000,
       "credentials": [
         {
           "type": "password",
           "value": "viewer123",
-          "temporary": false
+          "temporary": false,
+          "createdDate": 1738771200000
         }
       ],
       "realmRoles": ["ROLE_VIEWER"],

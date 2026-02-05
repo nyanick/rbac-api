@@ -101,9 +101,9 @@ main() {
     
     # Get tokens for all users
     print_section "Getting Authentication Tokens"
-    ADMIN_TOKEN=$(get_token "admin@company.com" "admin123")
-    EDITOR_TOKEN=$(get_token "editor@company.com" "editor123")
-    VIEWER_TOKEN=$(get_token "viewer@company.com" "viewer123")
+    ADMIN_TOKEN=$(get_token "admin@viasay.io" "admin123")
+    EDITOR_TOKEN=$(get_token "editor@viasay.io" "editor123")
+    VIEWER_TOKEN=$(get_token "viewer@viasay.io" "viewer123")
     
     # Test 2: Get user info
     print_section "Test 2: Get Current User Info"

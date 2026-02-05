@@ -15,7 +15,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
-import org.springframework.security.oauth2.jwt.JwtDecoders;
+import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.beans.factory.annotation.Value;
@@ -37,6 +37,9 @@ public class SecurityConfig {
     @Value("${spring.security.oauth2.resourceserver.jwt.issuer-uri}")
     private String issuerUri;
 
+    @Value("${spring.security.oauth2.resourceserver.jwt.jwk-set-uri}")
+    private String jwkSetUri;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
@@ -49,15 +52,16 @@ public class SecurityConfig {
                         .requestMatchers("/actuator/**").permitAll()
                         .requestMatchers("/swagger-ui/**", "/api-docs/**", "/swagger-ui.html").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        
+
                         // Protected endpoints - require authentication
                         .requestMatchers("/api/**").authenticated()
-                        
+
                         // All other requests must be authenticated
                         .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt
+                                .decoder(jwtDecoder())  // Use custom decoder
                                 .jwtAuthenticationConverter(jwtAuthenticationConverter())
                         )
                 );
@@ -67,7 +71,9 @@ public class SecurityConfig {
 
     @Bean
     public JwtDecoder jwtDecoder() {
-        return JwtDecoders.fromIssuerLocation(issuerUri);
+        // ⭐ Use JWK Set URI directly instead of issuer discovery
+        // This avoids calling Keycloak at startup
+        return NimbusJwtDecoder.withJwkSetUri(jwkSetUri).build();
     }
 
     @Bean
@@ -84,7 +90,7 @@ public class SecurityConfig {
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);
-        
+
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;
@@ -94,19 +100,19 @@ public class SecurityConfig {
      * Custom converter to extract roles from Keycloak JWT token
      */
     public static class KeycloakRoleConverter implements Converter<Jwt, Collection<GrantedAuthority>> {
-        
+
         @Override
         public Collection<GrantedAuthority> convert(Jwt jwt) {
             // Extract realm roles from the JWT token
             Map<String, Object> realmAccess = jwt.getClaim("realm_access");
-            
+
             if (realmAccess == null || realmAccess.get("roles") == null) {
                 return List.of();
             }
 
             @SuppressWarnings("unchecked")
             List<String> roles = (List<String>) realmAccess.get("roles");
-            
+
             // Convert roles to Spring Security GrantedAuthority
             // Roles from Keycloak already have ROLE_ prefix
             return roles.stream()

@@ -37,7 +37,7 @@ curl -X POST "http://localhost:8080/realms/rbac-realm/protocol/openid-connect/to
   -d "client_id=rbac-client" \
   -d "client_secret=rbac-client-secret-12345" \
   -d "grant_type=password" \
-  -d "username=admin@company.com" \
+  -d "username=admin@viasay.io" \
   -d "password=admin123" \
   | jq -r '.access_token'
 ```
@@ -78,9 +78,9 @@ curl -X GET "http://localhost:8081/api/resources" \
 
 | Username | Password | Role |
 |----------|----------|------|
-| admin@company.com | admin123 | ADMIN |
-| editor@company.com | editor123 | EDITOR |
-| viewer@company.com | viewer123 | VIEWER |
+| admin@viasay.io | admin123 | ADMIN |
+| editor@viasay.io | editor123 | EDITOR |
+| viewer@viasay.io | viewer123 | VIEWER |
 
 ## Automated Testing
 
@@ -144,4 +144,4 @@ docker-compose down -v
 └──────────┘      └─────────────┘      └────────────┘
 ```
 
-Happy coding! 🎉
+By Yanick Nde

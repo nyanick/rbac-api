@@ -35,7 +35,7 @@ public class OpenApiConfig {
                         .description("Role-Based Access Control API secured with Keycloak OAuth2/JWT")
                         .contact(new Contact()
                                 .name("Viasay")
-                                .email("contact@viasay.com"))
+                                .email("contact@viasay.io"))
                         .license(new License()
                                 .name("Apache 2.0")
                                 .url("https://www.apache.org/licenses/LICENSE-2.0")))

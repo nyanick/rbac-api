@@ -128,9 +128,9 @@ rbac-keycloak   | Keycloak X.X.X started
 
 | Username | Password | Role | Organization |
 |----------|----------|------|--------------|
-| admin@company.com | admin123 | ROLE_ADMIN | org-001 |
-| editor@company.com | editor123 | ROLE_EDITOR | org-001 |
-| viewer@company.com | viewer123 | ROLE_VIEWER | org-001 |
+| admin@viasay.io | admin123 | ROLE_ADMIN | org-001 |
+| editor@viasay.io | editor123 | ROLE_EDITOR | org-001 |
+| viewer@viasay.io | viewer123 | ROLE_VIEWER | org-001 |
 
 ## 📚 API Documentation
 
@@ -168,7 +168,7 @@ curl -X POST "http://localhost:8080/realms/rbac-realm/protocol/openid-connect/to
   -d "client_id=rbac-client" \
   -d "client_secret=rbac-client-secret-12345" \
   -d "grant_type=password" \
-  -d "username=admin@company.com" \
+  -d "username=admin@viasay.io" \
   -d "password=admin123"
 ```
 
@@ -211,8 +211,8 @@ Expected Response:
 ```json
 {
   "sub": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "username": "admin@company.com",
-  "email": "admin@company.com",
+  "username": "admin@viasay.io",
+  "email": "admin@viasay.io",
   "firstName": "Admin",
   "lastName": "User",
   "organizationId": "org-001",
@@ -283,7 +283,7 @@ TOKEN=$(curl -s -X POST "http://localhost:8080/realms/rbac-realm/protocol/openid
   -d "client_id=rbac-client" \
   -d "client_secret=rbac-client-secret-12345" \
   -d "grant_type=password" \
-  -d "username=viewer@company.com" \
+  -d "username=viewer@viasay.io" \
   -d "password=viewer123" | jq -r '.access_token')
 
 # Try to create (should return 403 Forbidden)
@@ -308,7 +308,7 @@ TOKEN=$(curl -s -X POST "http://localhost:8080/realms/rbac-realm/protocol/openid
   -d "client_id=rbac-client" \
   -d "client_secret=rbac-client-secret-12345" \
   -d "grant_type=password" \
-  -d "username=editor@company.com" \
+  -d "username=editor@viasay.io" \
   -d "password=editor123" | jq -r '.access_token')
 
 # Try to delete (should return 403 Forbidden)
@@ -401,6 +401,7 @@ keycloak-rbac-project/
 │   │   │   │   └── ResourceController.java
 │   │   │   ├── service/
 │   │   │   │   └── ResourceService.java
+│   │   │   │   └── ResourceServiceImpl.java
 │   │   │   ├── repository/
 │   │   │   │   └── ResourceRepository.java
 │   │   │   ├── entity/
